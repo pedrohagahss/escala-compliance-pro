@@ -1,0 +1,352 @@
+{
+  "versao": "v2-8cenas",
+  "geradoEm": "2026-11-30T23:31:57.567Z",
+  "horaCena": "09:30",
+  "duracaoTotal": 46,
+  "cenas": [
+    {
+      "id": "cena_01",
+      "badge": "CENA 01 · FACHADA MATRIZ 546",
+      "titulo": "Seu Carro PE · Rua José Osório, 546",
+      "legenda": "Fachada revitalizada, pátio iluminado e estoque conferido ao vivo.",
+      "fala": "Bem-vindo à Matriz quinhentos e quarenta e seis da Seu Carro P E na Rua José Osório, com o pátio completo e a operação integrada em tempo real.",
+      "kpis": [
+        [
+          "59",
+          "Veículos no pátio"
+        ],
+        [
+          "546",
+          "Rua José Osório"
+        ],
+        [
+          "Ao vivo",
+          "Operação integrada"
+        ]
+      ],
+      "dur": 5.5,
+      "camA": [
+        128.5207705069584,
+        10,
+        3.879923514962007
+      ],
+      "camB": [
+        100.24625446848022,
+        7.5,
+        3.137129606909335
+      ],
+      "targetA": [
+        110.6915190985818,
+        3.8,
+        -28.277778427448318
+      ],
+      "targetB": [
+        110.6915190985818,
+        3.8,
+        -28.277778427448318
+      ],
+      "arquivo": "cena_01.jpg"
+    },
+    {
+      "id": "cena_02",
+      "badge": "CENA 02 · CAMINHO DO CARRO",
+      "titulo": "Panorama Geral do Fluxo 3D",
+      "legenda": "Da captação e oficina até vendas, documentação DETRAN e pós-venda.",
+      "fala": "No campus três D, acompanhamos todo o caminho do carro: da chegada e preparação até a venda, transferência no Detran e pós-venda.",
+      "kpis": [
+        [
+          "59",
+          "Em estoque"
+        ],
+        [
+          "28",
+          "Em preparação"
+        ],
+        [
+          "74",
+          "No DETRAN"
+        ]
+      ],
+      "dur": 6,
+      "camA": [
+        3195,
+        48,
+        72
+      ],
+      "camB": [
+        3285,
+        44,
+        65
+      ],
+      "targetA": [
+        3245,
+        6,
+        -22
+      ],
+      "targetB": [
+        3245,
+        6,
+        -22
+      ],
+      "arquivo": "cena_02.jpg"
+    },
+    {
+      "id": "cena_03",
+      "badge": "CENA 03 · OFICINA & PREPARAÇÃO",
+      "titulo": "Estética, Mecânica & Fornecedores",
+      "legenda": "Marcadores visuais por tempo de parada e rastreio completo de serviços.",
+      "fala": "Na área de preparação e fornecedores, marcadores coloridos destacam cada veículo em lavagem, mecânica ou funilaria para evitar gargalos.",
+      "kpis": [
+        [
+          "28",
+          "Na oficina/fornec."
+        ],
+        [
+          "13",
+          "Alertas no radar"
+        ],
+        [
+          "PBR 3D",
+          "Placas unificadas"
+        ]
+      ],
+      "dur": 6,
+      "camA": [
+        3070,
+        22,
+        68
+      ],
+      "camB": [
+        3130,
+        20,
+        62
+      ],
+      "targetA": [
+        3098,
+        5,
+        24
+      ],
+      "targetB": [
+        3098,
+        5,
+        24
+      ],
+      "arquivo": "cena_03.jpg"
+    },
+    {
+      "id": "cena_04",
+      "badge": "CENA 04 · MARKETING & ESTÚDIO",
+      "titulo": "@seucarrope · Alcance que vira Conversa",
+      "legenda": "Reels, pauta diária e tráfego pago alimentando o funil comercial.",
+      "fala": "No setor de marketing e estúdio, a produção diária no Instagram gera alcance orgânico e anúncios que levam clientes direto para o WhatsApp.",
+      "kpis": [
+        [
+          "30",
+          "Reels no período"
+        ],
+        [
+          "358k",
+          "Visualizações"
+        ],
+        [
+          "+87",
+          "Seguidores"
+        ]
+      ],
+      "dur": 5.5,
+      "camA": [
+        3155,
+        34,
+        -36
+      ],
+      "camB": [
+        3085,
+        32,
+        -38
+      ],
+      "targetA": [
+        3118,
+        16,
+        -74
+      ],
+      "targetB": [
+        3118,
+        16,
+        -74
+      ],
+      "arquivo": "cena_04.jpg"
+    },
+    {
+      "id": "cena_05",
+      "badge": "CENA 05 · SHOWROOM & VENDAS",
+      "titulo": "Matriz 546 Interna · Time Comercial",
+      "legenda": "Veículos prontos, reservas e desempenho do time de consultores.",
+      "fala": "Dentro do salão principal, os consultores acompanham metas, atendimentos ativos e o estoque disponível para fechamento imediato.",
+      "kpis": [
+        [
+          "43/60",
+          "Vendas (72%)"
+        ],
+        [
+          "1.43/dia",
+          "Ritmo atual"
+        ],
+        [
+          "19.6%",
+          "Margem média"
+        ]
+      ],
+      "dur": 5.5,
+      "camA": [
+        3192,
+        18,
+        8
+      ],
+      "camB": [
+        3240,
+        17,
+        6
+      ],
+      "targetA": [
+        3216,
+        7.5,
+        -22
+      ],
+      "targetB": [
+        3216,
+        7.5,
+        -22
+      ],
+      "arquivo": "cena_05.jpg"
+    },
+    {
+      "id": "cena_06",
+      "badge": "CENA 06 · DOCUMENTAÇÃO & DETRAN",
+      "titulo": "Cartório, Vistoria, DETRAN & Liberação",
+      "legenda": "Controle rigoroso de prazos acima de 15 dias e auditoria digital.",
+      "fala": "Na esteira de documentação e Detran, cada etapa tem prazo controlado para acelerar cartório, vistoria e entrega com segurança.",
+      "kpis": [
+        [
+          "74",
+          "Processos ativos"
+        ],
+        [
+          ">15 dias",
+          "Alerta automático"
+        ],
+        [
+          "5 etapas",
+          "Esteira rastreada"
+        ]
+      ],
+      "dur": 6,
+      "camA": [
+        3325,
+        25,
+        18
+      ],
+      "camB": [
+        3440,
+        23,
+        16
+      ],
+      "targetA": [
+        3390,
+        3,
+        -12
+      ],
+      "targetB": [
+        3390,
+        3,
+        -12
+      ],
+      "arquivo": "cena_06.jpg"
+    },
+    {
+      "id": "cena_07",
+      "badge": "CENA 07 · CENTRAL DOS AGENTES IA",
+      "titulo": "Claudião & Totens Operacionais 24h",
+      "legenda": "Trello, Revenda Mais, DETRAN e WhatsApp conectados em uma central.",
+      "fala": "No núcleo de inteligência artificial, os agentes conectam Trello, Revenda Mais, Detran e WhatsApp em fluxo contínuo para zero falhas.",
+      "kpis": [
+        [
+          "6 setores",
+          "Agentes ativos"
+        ],
+        [
+          "24h/dia",
+          "Monitoramento"
+        ],
+        [
+          "Central",
+          "Decisões e alertas"
+        ]
+      ],
+      "dur": 5.5,
+      "camA": [
+        3195,
+        20,
+        -36
+      ],
+      "camB": [
+        3238,
+        19,
+        -38
+      ],
+      "targetA": [
+        3215,
+        8.5,
+        -66.5
+      ],
+      "targetB": [
+        3215,
+        8.5,
+        -66.5
+      ],
+      "arquivo": "cena_07.jpg"
+    },
+    {
+      "id": "cena_08",
+      "badge": "CENA 08 · PLATAFORMA DO RANKING",
+      "titulo": "Foguetes por Vendedor & Líder Dourado",
+      "legenda": "Cada vendedor com seu foguete na corrida pela meta do mês.",
+      "fala": "E na plataforma de lançamento do ranking, cada vendedor ganha altitude com seu foguete rumo à meta do mês.",
+      "kpis": [
+        [
+          "Marcos (11v)",
+          "Líder dourado"
+        ],
+        [
+          "43/60",
+          "Meta do mês"
+        ],
+        [
+          "43",
+          "Projeção final"
+        ]
+      ],
+      "dur": 6,
+      "camA": [
+        3202,
+        26.5,
+        -93
+      ],
+      "camB": [
+        3228,
+        25,
+        -93
+      ],
+      "targetA": [
+        3215,
+        11.5,
+        -128
+      ],
+      "targetB": [
+        3215,
+        11.5,
+        -128
+      ],
+      "arquivo": "cena_08.jpg"
+    }
+  ]
+}
