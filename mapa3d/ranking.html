@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking de vendas</title>
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--line:#22304d;--tx:#e2e8f0;--mut:#94a3b8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--ouro:#facc15;--prata:#cbd5e1;--bronze:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 2px}.sub{color:var(--mut);font-size:12px;margin:0 0 14px}
+.meses{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.meses button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;cursor:pointer;font:600 13px system-ui}
+.meses button[aria-pressed=true]{background:#2563eb;border-color:#2563eb}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:12px}
+.barra{height:8px;border-radius:99px;background:#1e293b;margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ok)}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin-bottom:16px}
+.pd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.pd .md{font-size:28px}.pd b{display:block;font-size:15px;margin-top:4px}.pd span{color:var(--mut);font-size:12px}
+.pd.p1{min-height:150px;border-color:var(--ouro)}.pd.p2{min-height:125px;border-color:var(--prata)}.pd.p3{min-height:110px;border-color:var(--bronze)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--mut);font-weight:600;font-size:12px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.al{color:var(--warn);font-size:12px}.nota{color:var(--mut);font-size:12px;margin-top:14px}
+@media (max-width:560px){.esc{display:none}}
+</style>
+</head>
+<body>
+<h1>🏆 Ranking de vendas</h1>
+<p class="sub" id="sub">Revenda Mais</p>
+<div class="meses" id="meses"></div>
+<div class="kpis" id="kpis"></div>
+<div class="podio" id="podio"></div>
+<table><thead><tr><th>#</th><th>Vendedor</th><th class="n">Vendas</th><th class="n esc">Faturamento</th><th class="n esc">Lucro</th><th class="n">Margem</th><th class="n esc">Ticket</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="nota" id="nota"></p>
+<script src="ranking.js"></script>
+<script>
+(function(){
+  var R=window.RANKING, sel=0, $=function(i){return document.getElementById(i)};
+  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})};
+  var nomeMes=function(m){var p=m.split('-');return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+p[1]-1]+'/'+p[0].slice(2)};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  if(!R){$('sub').textContent='Sem dados de ranking ainda.';return}
+  $('sub').textContent='Revenda Mais · atualizado em '+new Date(R.geradoEm).toLocaleString('pt-BR');
+  $('nota').textContent=R.comissoes;
+  function desenhar(){
+    var M=R.meses[sel];
+    $('meses').textContent='';R.meses.forEach(function(m,i){var b=el('button',null,nomeMes(m.mes));b.setAttribute('aria-pressed',i===sel);b.onclick=function(){sel=i;desenhar()};$('meses').append(b)});
+    $('kpis').textContent='';
+    var k1=el('div','kpi');k1.append(el('b',null,M.total.vendas+(M.meta?' / '+M.meta:'')),el('span',null,M.meta?'vendas · meta do mês':'vendas'));
+    if(M.meta){var br=el('div','barra'),i=el('i');i.style.width=Math.min(100,M.total.vendas/M.meta*100)+'%';if(M.total.vendas<M.meta*.8)i.style.background='var(--warn)';br.append(i);k1.append(br)}
+    var k2=el('div','kpi');k2.append(el('b',null,brl(M.total.faturamento)),el('span',null,'faturamento'));
+    var k3=el('div','kpi');k3.append(el('b',null,brl(M.total.lucro)),el('span',null,'lucro · margem '+M.margem+'%'));
+    var k4=el('div','kpi');k4.append(el('b',null,String(M.ritmo).replace('.',',')+'/dia'),el('span',null,'ritmo · projeção '+M.projecao+' no mês'));
+    $('kpis').append(k1,k2,k3,k4);
+    $('podio').textContent='';var md=['🥇','🥈','🥉'],ord=[1,0,2];
+    ord.forEach(function(ix){var x=M.ranking[ix];if(!x)return;var p=el('div','pd p'+(ix+1));p.append(el('div','md',md[ix]),el('b',null,x.vendedor),el('span',null,x.vendas+' vendas · '+x.margem+'%'));$('podio').append(p)});
+    $('tb').textContent='';
+    M.ranking.forEach(function(x){var tr=el('tr');tr.append(el('td',null,x.posicao),(function(){var td=el('td',null,x.vendedor);if(x.alerta)td.append(el('div','al','⚠️ '+x.alerta));return td})(),
+      el('td','n',x.vendas),el('td','n esc',brl(x.faturamento)),el('td','n esc',brl(x.lucro)),el('td','n',x.margem+'%'),el('td','n esc',brl(x.ticket)));$('tb').append(tr)});
+  }
+  desenhar();
+})();
+</script>
+</body>
+</html>
