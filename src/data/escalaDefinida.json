@@ -2,7 +2,7 @@
   "id": "scen-escala-definida",
   "name": "Escala Inicial — Definida em Reunião",
   "shortTag": "Escala Inicial (Reunião)",
-  "description": "Escala inicial aprovada em reunião, vigente a partir de sábado 21/11/2026. Sábado (Matriz e Vendedor Externo): horário formal 08:00–17:00 com 1h de intervalo. Os colaboradores devem estar à disposição nesse horário; conforme o movimento do comércio local, a liderança pode liberá-los mais cedo. Última alteração aceita: sábado 05/12 sem 3 vendedores de folga (Rayssa folga 28/11; João × Marcos trocam o sábado 05/12), aprovada pelo Pedro em 26/11/2026.",
+  "description": "Escala inicial aprovada em reunião, vigente a partir de sábado 21/11/2026. Sábado (Matriz e Vendedor Externo): horário formal 08:00–17:00 com 1h de intervalo. Os colaboradores devem estar à disposição nesse horário; conforme o movimento do comércio local, a liderança pode liberá-los mais cedo. Última alteração aceita: Adriane × Diana trocam o horário de almoço a partir de 02/12/2026 (Adriane 11:30–12:36, Diana 12:30–13:36), ordem do Pedro.",
   "phase": "FASE_1",
   "employees": [
     {
@@ -698,8 +698,8 @@
       "defaultStore": "LOJA_1",
       "defaultChairId": "SDR-3",
       "badgeColor": "#2563EB",
-      "defaultLunchStart": "11:30",
-      "defaultLunchEnd": "12:36",
+      "defaultLunchStart": "12:30",
+      "defaultLunchEnd": "13:36",
       "rulesAndRestrictions": "Sem restrições de escala.",
       "schedule": {
         "SEG": {
@@ -707,8 +707,8 @@
           "type": "TRABALHO",
           "chairId": "SDR-3",
           "startTime": "08:00",
-          "lunchStart": "11:30",
-          "lunchEnd": "12:36",
+          "lunchStart": "12:30",
+          "lunchEnd": "13:36",
           "endTime": "17:30",
           "label": "08:00–17:30"
         },
@@ -718,8 +718,8 @@
           "chairId": "SDR-3",
           "startTime": "08:00",
           "endTime": "17:30",
-          "lunchStart": "11:30",
-          "lunchEnd": "12:36",
+          "lunchStart": "12:30",
+          "lunchEnd": "13:36",
           "label": "08:00–17:30"
         },
         "QUA": {
@@ -734,8 +734,8 @@
           "chairId": "SDR-3",
           "startTime": "08:00",
           "endTime": "17:30",
-          "lunchStart": "11:30",
-          "lunchEnd": "12:36",
+          "lunchStart": "12:30",
+          "lunchEnd": "13:36",
           "label": "08:00–17:30"
         },
         "SEX": {
@@ -743,8 +743,8 @@
           "type": "TRABALHO",
           "chairId": "SDR-3",
           "startTime": "08:00",
-          "lunchStart": "11:30",
-          "lunchEnd": "12:36",
+          "lunchStart": "12:30",
+          "lunchEnd": "13:36",
           "endTime": "17:30",
           "label": "08:00–17:30"
         },
@@ -755,8 +755,8 @@
           "startTime": "08:00",
           "endTime": "17:00",
           "label": "08:00–17:00",
-          "lunchStart": "11:30",
-          "lunchEnd": "12:30"
+          "lunchStart": "12:30",
+          "lunchEnd": "13:30"
         },
         "DOM": {
           "day": "DOM",
@@ -772,8 +772,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-3",
             "startTime": "08:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -783,8 +783,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "QUA": {
@@ -799,8 +799,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SEX": {
@@ -808,8 +808,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-3",
             "startTime": "08:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -820,8 +820,8 @@
             "startTime": "08:00",
             "endTime": "17:00",
             "label": "08:00–17:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:30"
+            "lunchStart": "12:30",
+            "lunchEnd": "13:30"
           },
           "DOM": {
             "day": "DOM",
@@ -837,8 +837,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "TER": {
@@ -846,8 +846,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-3",
             "startTime": "08:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -856,8 +856,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-3",
             "startTime": "08:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -867,8 +867,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SEX": {
@@ -877,8 +877,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SAB": {
@@ -907,8 +907,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "QUA": {
@@ -917,8 +917,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "QUI": {
@@ -926,8 +926,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-3",
             "startTime": "08:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -937,8 +937,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SAB": {
@@ -947,8 +947,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:30",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:30",
             "label": "08:00–17:00"
           },
           "DOM": {
@@ -965,8 +965,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "TER": {
@@ -975,8 +975,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "QUA": {
@@ -991,8 +991,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SEX": {
@@ -1001,8 +1001,8 @@
             "chairId": "SDR-3",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:36",
+            "lunchStart": "12:30",
+            "lunchEnd": "13:36",
             "label": "08:00–17:30"
           },
           "SAB": {
@@ -1012,8 +1012,8 @@
             "startTime": "08:00",
             "endTime": "17:00",
             "label": "08:00–17:00",
-            "lunchStart": "11:30",
-            "lunchEnd": "12:30"
+            "lunchStart": "12:30",
+            "lunchEnd": "13:30"
           },
           "DOM": {
             "day": "DOM",
@@ -1035,8 +1035,8 @@
       "defaultStore": "LOJA_1",
       "defaultChairId": "SDR-4",
       "badgeColor": "#2563EB",
-      "defaultLunchStart": "12:30",
-      "defaultLunchEnd": "13:36",
+      "defaultLunchStart": "11:30",
+      "defaultLunchEnd": "12:36",
       "rulesAndRestrictions": "Admissão recente (nov/2026). Sem restrições de escala.",
       "schedule": {
         "SEG": {
@@ -1045,8 +1045,8 @@
           "chairId": "SDR-4",
           "startTime": "08:00",
           "endTime": "17:30",
-          "lunchStart": "12:30",
-          "lunchEnd": "13:36",
+          "lunchStart": "11:30",
+          "lunchEnd": "12:36",
           "label": "08:00–17:30"
         },
         "TER": {
@@ -1054,8 +1054,8 @@
           "type": "TRABALHO",
           "chairId": "SDR-4",
           "startTime": "08:00",
-          "lunchStart": "12:30",
-          "lunchEnd": "13:36",
+          "lunchStart": "11:30",
+          "lunchEnd": "12:36",
           "endTime": "17:30",
           "label": "08:00–17:30"
         },
@@ -1064,8 +1064,8 @@
           "type": "TRABALHO",
           "chairId": "SDR-4",
           "startTime": "08:00",
-          "lunchStart": "12:30",
-          "lunchEnd": "13:36",
+          "lunchStart": "11:30",
+          "lunchEnd": "12:36",
           "endTime": "17:30",
           "label": "08:00–17:30"
         },
@@ -1074,8 +1074,8 @@
           "type": "TRABALHO",
           "chairId": "SDR-4",
           "startTime": "08:00",
-          "lunchStart": "12:30",
-          "lunchEnd": "13:36",
+          "lunchStart": "11:30",
+          "lunchEnd": "12:36",
           "endTime": "17:30",
           "label": "08:00–17:30"
         },
@@ -1085,8 +1085,8 @@
           "chairId": "SDR-4",
           "startTime": "08:00",
           "endTime": "17:30",
-          "lunchStart": "12:30",
-          "lunchEnd": "13:36",
+          "lunchStart": "11:30",
+          "lunchEnd": "12:36",
           "label": "08:00–17:30"
         },
         "SAB": {
@@ -1110,8 +1110,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "label": "08:00–17:30"
           },
           "TER": {
@@ -1119,8 +1119,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1129,8 +1129,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1139,8 +1139,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1150,8 +1150,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "label": "08:00–17:30"
           },
           "SAB": {
@@ -1179,8 +1179,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1189,8 +1189,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1199,8 +1199,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1210,8 +1210,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "label": "08:00–17:30"
           },
           "SAB": {
@@ -1221,8 +1221,8 @@
             "startTime": "08:00",
             "endTime": "17:00",
             "label": "08:00–17:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:30"
+            "lunchStart": "11:30",
+            "lunchEnd": "12:30"
           },
           "DOM": {
             "day": "DOM",
@@ -1237,8 +1237,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1247,8 +1247,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1257,8 +1257,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1268,8 +1268,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "label": "08:00–17:30"
           },
           "SEX": {
@@ -1285,8 +1285,8 @@
             "startTime": "08:00",
             "endTime": "17:00",
             "label": "08:00–17:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:30"
+            "lunchStart": "11:30",
+            "lunchEnd": "12:30"
           },
           "DOM": {
             "day": "DOM",
@@ -1302,8 +1302,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:30",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "label": "08:00–17:30"
           },
           "TER": {
@@ -1311,8 +1311,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1321,8 +1321,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1331,8 +1331,8 @@
             "type": "TRABALHO",
             "chairId": "SDR-4",
             "startTime": "08:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:36",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:36",
             "endTime": "17:30",
             "label": "08:00–17:30"
           },
@@ -1348,8 +1348,8 @@
             "chairId": "SDR-4",
             "startTime": "08:00",
             "endTime": "17:00",
-            "lunchStart": "12:30",
-            "lunchEnd": "13:30",
+            "lunchStart": "11:30",
+            "lunchEnd": "12:30",
             "label": "08:00–17:00"
           },
           "DOM": {
@@ -6639,5 +6639,5 @@
       }
     }
   },
-  "createdAt": "2026-11-26T23:50:39.053Z"
+  "createdAt": "2026-12-02T20:02:38.289Z"
 }
