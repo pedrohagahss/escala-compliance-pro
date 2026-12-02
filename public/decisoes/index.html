@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Decisões SCPE</title>
-<meta name="theme-color" content="#0c111d">
+<meta name="theme-color" content="#171717">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Decisões">
@@ -12,20 +12,20 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Padrão ConsutiA (src/index.css) com acabamento estilo Apple */
 :root{
-  --bg:#0c111d; --card:#111827; --overlay:rgba(17,24,39,.72);
-  --primary:#94a3b8; --primary-hover:#cbd5e1; --glow:rgba(148,163,184,.15); --accent:#64748b;
-  --border:rgba(255,255,255,.08); --border-hover:rgba(255,255,255,.15);
-  --text:#f9fafb; --text2:#9ca3af; --muted:#6b7280;
-  --rec:#ff453a; --ok:#30d158; --r:16px; --r-lg:22px;
+  --bg:#171717; --card:#262626; --overlay:rgba(23,23,23,.78);
+  --primary:#0060BA; --primary-hover:#1E72C0; --glow:rgba(0,96,186,.22); --accent:#FCD80C;
+  --border:rgba(255,255,255,.10); --border-hover:rgba(255,255,255,.18);
+  --text:#FFFFFF; --text2:#D4D4D4; --muted:#A3A3A3;
+  --rec:#FC1418; --ok:#22C55E; --r:16px; --r-lg:22px;
   --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,textarea,input{font:inherit;color:inherit}
 .app{max-width:560px;margin:0 auto;padding:calc(var(--safe-t) + 8px) 16px calc(var(--safe-b) + 24px);min-height:100vh;display:flex;flex-direction:column}
 header.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(var(--safe-t) + 10px) 16px 12px;background:var(--overlay);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
@@ -66,7 +66,7 @@ audio{width:100%;margin-top:12px;height:40px}
 .row{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;border:1px solid var(--border);background:rgba(255,255,255,.05);border-radius:14px;padding:14px;font-size:16px;font-weight:600;transition:.15s}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--text);color:#0c111d;border-color:transparent}
+.btn.pri{background:var(--text);color:#171717;border-color:transparent}
 .btn:disabled{opacity:.4;pointer-events:none}
 .ghost{border:0;background:none;color:var(--text2);font-size:15px;padding:10px;font-weight:500}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:10px;line-height:1.4}
@@ -76,14 +76,14 @@ audio{width:100%;margin-top:12px;height:40px}
 .empty b{display:block;font-size:20px;color:var(--text);margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips button{border:1px solid var(--border);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
-.chips button.on{background:var(--text);color:#0c111d;border-color:transparent}
+.chips button.on{background:var(--text);color:#171717;border-color:transparent}
 .hidden{display:none!important}
 .spin{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.15);border-top-color:var(--text);animation:sp 0.8s linear infinite;margin:40px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .voz-btn{width:100%;margin:10px 0 4px;padding:12px;font-size:15px;font-weight:700}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 .cat{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cbd5e1;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
-.cat.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.cat.on{background:#0060BA;border-color:#0060BA;color:#fff}
 .cat.off{opacity:.45;text-decoration:line-through}
 .cat.mini{padding:7px 9px;margin-left:-4px}
 .tipos{display:grid;grid-template-columns:1fr;gap:12px}
@@ -92,7 +92,7 @@ audio{width:100%;margin-top:12px;height:40px}
 .tipo .ti{grid-area:i;font-size:34px}
 .tipo .tn{grid-area:n;font-size:18px;font-weight:800}
 .tipo .td{grid-area:d;font-size:13px;color:#94a3b8;line-height:1.35}
-.tipo .tc{grid-area:c;font-size:28px;font-weight:900;color:#60a5fa;min-width:44px;text-align:right}
+.tipo .tc{grid-area:c;font-size:28px;font-weight:900;color:#60A5FA;min-width:44px;text-align:right}
 .cat.volta{background:rgba(255,255,255,.1);color:#fff}
 .brand .logo{height:22px;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .hist{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.07);border-radius:16px;margin-bottom:10px;padding:12px 14px}
