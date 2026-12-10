@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171717">
+<title>Conectar WhatsApp · SCPE</title>
+<style>
+body{margin:0;background:#171717;color:#fff;font-family:Verdana,system-ui,sans-serif;text-align:center;padding-bottom:24px}
+h1{font-size:20px;margin:18px 12px 2px}
+.num{color:#A3A3A3;font-size:14px;margin:0 0 12px}
+.cx{background:#262626;border-radius:16px;max-width:420px;margin:10px auto;padding:14px}
+.rot{font-size:13px;color:#A3A3A3;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px}
+.cod{font-size:34px;font-weight:bold;letter-spacing:4px;color:#fff;margin:4px 0}
+.qr{background:#fff;border-radius:12px;padding:10px;width:min(70vw,300px);height:min(70vw,300px);margin:6px auto;display:grid;place-items:center;color:#111;font-size:15px}
+.qr img{width:100%;height:100%}
+.passo{color:#D4D4D4;font-size:14px;line-height:1.5;margin:6px 0}
+.st{font-size:15px;margin:10px}
+.ok{color:#22C55E;font-size:24px;margin:30px 0 8px}
+.barra{height:6px;background:#333;border-radius:3px;width:min(70vw,300px);margin:4px auto}
+.barra i{display:block;height:100%;background:#0060BA;border-radius:3px;transition:width 1s linear}
+</style>
+</head>
+<body>
+<h1 id="tit">Conectar WhatsApp da loja</h1>
+<p class="num" id="num"></p>
+<div id="corpo">
+  <div class="cx">
+    <p class="rot">Neste celular (o do chip)</p>
+    <div class="cod" id="cod">…</div>
+    <p class="passo">WhatsApp → <b>Aparelhos conectados</b> → <b>Conectar aparelho</b> → <b>Conectar com número de telefone</b> → digite o código acima.</p>
+  </div>
+  <div class="cx">
+    <p class="rot">Ou, se abriu em outra tela</p>
+    <div class="qr" id="qr">Gerando o QR…</div>
+    <div class="barra"><i id="bar" style="width:0"></i></div>
+    <p class="passo">Escaneie com o celular do chip em <b>Aparelhos conectados → Conectar aparelho</b>.</p>
+  </div>
+</div>
+<p class="st" id="st"></p>
+<script>
+// [Claude 10/12/2026] Um link por número; o computador da loja (qr_publico.js) desliga o link assim que conectar.
+var API='https://scpe-host.tail77a145.ts.net:8443/qr', h=location.hash;
+var K=(h.match(/k=([\w-]+)/)||[])[1]||'', L=(h.match(/linha=(\w+)/)||[])[1]||'';
+var NOMES={sucesso:['Sucesso do Cliente','(81) 98314-8304'],documentacao:['Documentação e Financeiro','(81) 9747-8925']};
+var qr=document.getElementById('qr'), st=document.getElementById('st'), bar=document.getElementById('bar'), cod=document.getElementById('cod'), corpo=document.getElementById('corpo'), ultimo='';
+function fim(html,txt){ corpo.innerHTML=html; st.textContent=txt||''; }
+if(NOMES[L]){ document.getElementById('tit').textContent='Conectar: '+NOMES[L][0]; document.getElementById('num').textContent='WhatsApp '+NOMES[L][1]; }
+async function ciclo(){
+  try{
+    var r=await fetch(API+'?linha='+L,{headers:{'x-chave':K},cache:'no-store'}), d=await r.json().catch(function(){return{};});
+    if(r.status===403){ if(d.estado==='open') return fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.'); return fim('<div class="cx">Este link não vale mais. Se precisar, o Pedro manda um novo.</div>'); }
+    if(d.estado==='open') return fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.');
+    cod.textContent=d.codigo?d.codigo.replace(/^(\w{4})(\w{4})$/,'$1-$2'):'…';
+    if(d.base64){ if(d.base64!==ultimo){ ultimo=d.base64; qr.innerHTML=''; var im=new Image(); im.src=d.base64; im.alt='QR'; qr.append(im); }
+      var vida=(d.qrIdadeS||0)<60?60:20, resta=Math.max(0,vida-(d.qrIdadeS||0)); bar.style.width=Math.round(100*resta/vida)+'%';
+      st.textContent='Renova sozinho, não precisa recarregar.'; }
+    else { qr.textContent='Preparando um código novo…'; bar.style.width='0'; st.textContent=d.proxConnectS?('Novo código em até '+d.proxConnectS+' s'):''; }
+  }catch(e){ st.textContent='Sem resposta do computador da loja. Tentando de novo…'; }
+  setTimeout(ciclo,2500);
+}
+if(!K||!NOMES[L]) fim('<div class="cx">Link incompleto. Peça o link certo ao Pedro.</div>'); else ciclo();
+</script>
+</body>
+</html>
