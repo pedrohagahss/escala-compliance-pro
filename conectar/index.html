@@ -20,9 +20,13 @@ h1{font-size:20px;margin:18px 12px 2px}
 .ok{color:#22C55E;font-size:24px;margin:30px 0 8px}
 .barra{height:6px;background:#333;border-radius:3px;width:min(70vw,300px);margin:4px auto}
 .barra i{display:block;height:100%;background:#0060BA;border-radius:3px;transition:width 1s linear}
+.comecar{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:9}
+.comecar button{background:#0060BA;color:#fff;border:0;border-radius:18px;font-size:24px;padding:26px 34px;font-weight:bold}
+.comecar p{color:#D4D4D4;font-size:15px;margin-top:14px}
 </style>
 </head>
 <body>
+<div class="comecar" id="comecar"><div><button id="bc">🔊 Começar</button><p>Toque para ligar o som dos avisos</p></div></div>
 <h1 id="tit">Conectar WhatsApp da loja</h1>
 <p class="num" id="num"></p>
 <div id="corpo">
@@ -46,12 +50,20 @@ var K=(h.match(/k=([\w-]+)/)||[])[1]||'', L=(h.match(/linha=(\w+)/)||[])[1]||'';
 var NOMES={sucesso:['Sucesso do Cliente','(81) 98314-8304'],documentacao:['Documentação e Financeiro','(81) 9747-8925']};
 var qr=document.getElementById('qr'), st=document.getElementById('st'), bar=document.getElementById('bar'), cod=document.getElementById('cod'), corpo=document.getElementById('corpo'), ultimo='';
 function fim(html,txt){ corpo.innerHTML=html; st.textContent=txt||''; }
+// [Claude 10/12/2026] aviso sonoro (pedido do Pedro): bip + código falado letra por letra; fanfarra ao conectar
+var AC=null, ultCod='', comemorou=false;
+function tom(f,ini,dur){ if(!AC) return; var o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.connect(g); g.connect(AC.destination); var t=AC.currentTime+ini; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.6,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.05); }
+function falar(txt){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=0.85; speechSynthesis.speak(u); }catch(e){} }
+function avisoCodigo(c){ tom(880,0,0.18); tom(1175,0.22,0.25); if(navigator.vibrate) navigator.vibrate([200,100,200]); setTimeout(function(){ falar('Novo código: '+c.split('').join(', ')); },600); }
+function avisoConectou(){ if(comemorou) return; comemorou=true; [523,659,784,1047].forEach(function(f,i){ tom(f,i*0.16,0.3); }); if(navigator.vibrate) navigator.vibrate([300,100,300,100,600]); setTimeout(function(){ falar('Conectado! Pode fechar.'); },800); }
+document.getElementById('bc').onclick=function(){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} tom(660,0,0.15); falar('Som ligado.'); document.getElementById('comecar').remove(); if(ultCod) setTimeout(function(){ falar('Código: '+ultCod.split('').join(', ')); },900); };
 if(NOMES[L]){ document.getElementById('tit').textContent='Conectar: '+NOMES[L][0]; document.getElementById('num').textContent='WhatsApp '+NOMES[L][1]; }
 async function ciclo(){
   try{
     var r=await fetch(API+'?linha='+L,{headers:{'x-chave':K},cache:'no-store'}), d=await r.json().catch(function(){return{};});
-    if(r.status===403){ if(d.estado==='open') return fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.'); return fim('<div class="cx">Este link não vale mais. Se precisar, o Pedro manda um novo.</div>'); }
-    if(d.estado==='open') return fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.');
+    if(r.status===403){ if(d.estado==='open') return (avisoConectou(),fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.')); return fim('<div class="cx">Este link não vale mais. Se precisar, o Pedro manda um novo.</div>'); }
+    if(d.estado==='open') return (avisoConectou(),fim('<div class="ok">✅ Conectado!</div>','Pronto, pode fechar. Este link já foi desligado.'));
+    if(d.codigo&&d.codigo!==ultCod){ ultCod=d.codigo; avisoCodigo(d.codigo); }
     cod.textContent=d.codigo?d.codigo.replace(/^(\w{4})(\w{4})$/,'$1-$2'):'…';
     if(d.base64){ if(d.base64!==ultimo){ ultimo=d.base64; qr.innerHTML=''; var im=new Image(); im.src=d.base64; im.alt='QR'; qr.append(im); }
       var vida=(d.qrIdadeS||0)<60?60:20, resta=Math.max(0,vida-(d.qrIdadeS||0)); bar.style.width=Math.round(100*resta/vida)+'%';
