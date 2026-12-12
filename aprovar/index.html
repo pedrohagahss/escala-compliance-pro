@@ -30,7 +30,7 @@ textarea{width:100%;min-height:78px;resize:vertical;background:var(--sf2);color:
 .aviso{font-size:14px;min-height:18px}.aviso.bad{color:#ff9b9b}.aviso.ok{color:#7ee2a8}
 .vazio{text-align:center;color:var(--mu);padding:40px 10px}
 .lbl{font-size:13px;color:var(--mu)}
-</style></head><body>
+.ouvir{margin-top:10px;background:#0060BA;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px}</style></head><body>
 <div class="topo"><b>✅ Aprovações SCPE</b><span id="cont"></span><button class="vb" id="atu">↻</button></div>
 <main id="m"><div class="vazio">Carregando…</div></main>
 <script>
@@ -43,11 +43,13 @@ let L=[],ix=0,D='',TR={},S=[],INI=[],FIMT=null,ti=0,modo='',aud=new Audio(),toca
 async function carregar(){$('#m').innerHTML='<div class="vazio">Carregando…</div>';
   if(!K){$('#m').innerHTML='<div class="vazio">Abra pelo link que o Claude mandou (ele traz a chave).</div>';return}
   try{L=(await api('/lista')).itens;ix=0;mostrar()}catch(e){$('#m').innerHTML='<div class="vazio">⚠ '+esc(e.message)+'<br><br>O PC da loja precisa estar ligado.</div>'}}
-function mostrar(){aud.pause();$('#cont').textContent=L.length?(ix+1)+' de '+L.length:'';D='';TR={};S=[];INI=[];FIMT=null;ti=0;
+// [Claude 12/12] Pedro: tema com porquê e o que o vídeo falaria, com play para ouvir antes da prévia
+function ouvir(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(x=>/pt-BR/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function mostrar(){aud.pause();try{speechSynthesis.cancel()}catch(_){}$('#cont').textContent=L.length?(ix+1)+' de '+L.length:'';D='';TR={};S=[];INI=[];FIMT=null;ti=0;
   if(!L.length){$('#m').innerHTML='<div class="vazio">🎉 Nada pendente agora.</div>';return}
   const it=L[ix];
   $('#m').innerHTML=`<div class="card"><div class="tag">${esc(it.area)}${it.urgencia==='ALTA'?' · <span class="urg">URGENTE</span>':''}</div><h2>${esc(it.titulo)}</h2>
-   ${it.resumo?`<div class="res">${esc(it.resumo)}</div>`:''}${it.mensagem?`<div class="lbl">Mensagem que será enviada:</div><div class="msg">${esc(it.mensagem)}</div>`:''}${it.pergunta?`<div class="perg">${esc(it.pergunta)}</div>`:''}</div>
+   ${it.resumo?`<div class="res">${esc(it.resumo)}</div>`:''}${it.mensagem?`<div class="lbl">Mensagem que será enviada:</div><div class="msg">${esc(it.mensagem)}</div>`:''}${it.pergunta?`<div class="perg">${esc(it.pergunta)}</div>`:''}${it.fala?`<button class="ouvir" id="ouvir">🔊 Ouvir</button>`:''}</div>
    ${it.parte?`<div class="card midia" id="md"><div class="seg" id="modo">${it.temVideo?'<button data-m="video">🎬 Vídeo</button>':''}${it.temPrevia?'<button data-m="previa">🖼 Prévia</button>':''}</div>
      <video id="vid" playsinline preload="metadata" style="display:none"></video><img id="img" alt="" style="display:none">
      <div class="ctl"><button id="bAnt">⏮</button><button id="pp">▶ Tocar</button><button id="bProx">⏭</button><button id="bIni">⏪ Do início</button></div>
@@ -57,6 +59,7 @@ function mostrar(){aud.pause();$('#cont').textContent=L.length?(ix+1)+' de '+L.l
      <textarea id="mot" placeholder="Comentário (opcional ao aprovar)"></textarea><div class="aviso" id="av"></div>
      <button class="enviar" id="env">Enviar decisão</button>
      <div class="seg"><button id="ant" ${ix?'':'disabled'}>← Anterior</button><button id="pul">Pular →</button></div></div>`;
+  {const b=document.getElementById('ouvir');if(b)b.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():ouvir(it.fala)}
   document.querySelectorAll('#dec button').forEach(b=>b.onclick=()=>{D=b.dataset.d;document.querySelectorAll('#dec button').forEach(x=>x.classList.toggle('sel',x===b));
     $('#mot').placeholder=D==='recusado'?'Por que recusou? (obrigatório: é assim que o Claude aprende)':D==='ajustar'?'O que ajustar? (obrigatório)':'Comentário (opcional ao aprovar)';$('#av').textContent=''});
   $('#env').onclick=enviar;$('#pul').onclick=()=>{ix=(ix+1)%L.length;mostrar()};$('#ant').onclick=()=>{if(ix){ix--;mostrar()}};
