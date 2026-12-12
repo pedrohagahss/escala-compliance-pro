@@ -30,8 +30,8 @@ textarea{width:100%;min-height:78px;resize:vertical;background:var(--sf2);color:
 .aviso{font-size:14px;min-height:18px}.aviso.bad{color:#ff9b9b}.aviso.ok{color:#7ee2a8}
 .vazio{text-align:center;color:var(--mu);padding:40px 10px}
 .lbl{font-size:13px;color:var(--mu)}
-.ouvir{margin-top:10px;background:#0060BA;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px}</style></head><body>
-<div class="topo"><b>✅ Aprovações SCPE</b><span id="cont"></span><span id="quem" style="font-size:12px;opacity:.75"></span><button class="vb" id="atu">↻</button></div>
+.mic{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:10px 0 6px;padding:8px 14px;border:2px solid #0060BA;border-radius:16px;background:#0b2f57;color:#fff;text-align:left;font:inherit}.mic .mi{font-size:28px;width:46px;height:46px;border-radius:50%;background:#0060BA;display:grid;place-items:center;flex:0 0 46px}.mic b{display:block;font-size:16px}.mic small{opacity:.75;font-size:12px}.mic.rec{border-color:#e5484d;background:#3a1114}.mic.rec .mi{background:#e5484d;animation:pul 1s infinite}@keyframes pul{50%{transform:scale(1.12)}}#micA{width:100%}.vlink{width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:10px;border:1px solid #2a3b55;background:#0f1f33;color:#fff;font-size:14px}.offl{background:#3a2a05;color:#ffd27a;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.ouvir{margin-top:10px;background:#0060BA;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px}</style></head><body>
+<div class="topo"><b>✅ Aprovações SCPE</b><span id="cont"></span><span id="quem" style="font-size:12px;opacity:.75"></span><button class="vb" id="pasta" title="Minha pasta de vídeos no Drive">📁</button><button class="vb" id="atu">↻</button></div>
 <main id="m"><div class="vazio">Carregando…</div></main>
 <script>
 const API='https://scpe-host.tail77a145.ts.net:8443/aprovar';
@@ -42,10 +42,25 @@ const api=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{'X-Chave':K,.
 let EU='',DONO=true,L=[],ix=0,D='',TR={},S=[],INI=[],FIMT=null,ti=0,modo='',aud=new Audio(),tocando=false;
 async function carregar(){$('#m').innerHTML='<div class="vazio">Carregando…</div>';
   if(!K){$('#m').innerHTML='<div class="vazio">Abra pelo link que o Claude mandou (ele traz a chave).</div>';return}
-  try{const R=await api('/lista');L=R.itens;EU=R.eu||'';DONO=R.dono!==false;$('#cont').dataset.eu=EU;ix=0;mostrar()}catch(e){$('#m').innerHTML='<div class="vazio">⚠ '+esc(e.message)+'<br><br>O PC da loja precisa estar ligado.</div>'}}
+  $('#pasta').onclick=pasta;try{const env=await esvaziaFila().catch(()=>0);const R=await api('/lista');try{localStorage.setItem('scpe_aprovar_cache',JSON.stringify(R))}catch(_){}if(env)setTimeout(()=>alert('✓ '+env+' resposta(s) guardada(s) no celular foram enviadas.'),300);L=R.itens;EU=R.eu||'';DONO=R.dono!==false;$('#cont').dataset.eu=EU;ix=0;mostrar()}catch(e){let c=null;try{c=JSON.parse(localStorage.getItem('scpe_aprovar_cache')||'null')}catch(_){}
+    if(c&&c.itens&&c.itens.length){L=c.itens;EU=c.eu||'';DONO=c.dono!==false;ix=0;mostrar();$('#m').insertAdjacentHTML('afterbegin','<div class="offl">📦 PC da loja desligado agora. Mostrando a última lista; vídeo pode não abrir. Suas respostas ficam guardadas no celular e saem sozinhas quando ele voltar ('+fila().length+' na fila).</div>')}
+    else $('#m').innerHTML='<div class="vazio">⚠ '+esc(e.message)+'<br><br>O PC da loja precisa estar ligado.</div>'}}
 // [Claude 12/12] Pedro: tema com porquê e o que o vídeo falaria, com play para ouvir antes da prévia
 function ouvir(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(x=>/pt-BR/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
-function mostrar(){aud.pause();$('#quem').textContent=EU?(DONO?'Você: '+EU:'Você: '+EU+' · comenta, quem decide é o Pedro'):'';try{speechSynthesis.cancel()}catch(_){}$('#cont').textContent=L.length?(ix+1)+' de '+L.length:'';D='';TR={};S=[];INI=[];FIMT=null;ti=0;
+// [Claude 12/12] Pedro: microfone visível (fala vira texto; se não der, o áudio vai e é transcrito depois), vídeo por link do Drive
+// (nada de upload pelo GitHub) e fila no celular: se o PC da loja estiver desligado, a resposta fica guardada e sai sozinha depois.
+let REC=null,MB=null;const tipoA=()=>['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+async function micToggle(){const b=$('#mic');if(!REC){try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mt=tipoA(),mr=new MediaRecorder(st,mt?{mimeType:mt}:{}),pd=[];mr.ondataavailable=e=>e.data.size&&pd.push(e.data);mr.start();
+  let sr=null;const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ta=$('#mot'),base=ta.value?ta.value+' ':'';if(SR){try{sr=new SR();sr.lang='pt-BR';sr.continuous=true;sr.interimResults=true;sr.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;ta.value=base+t};sr.onend=()=>{if(sr&&sr.vivo)try{sr.start()}catch(_){}};sr.vivo=true;sr.start()}catch(_){sr=null}}
+  REC={mr,st,sr,pd};b.classList.add('rec');$('#micT').textContent='Gravando… toque para parar'}catch(e){$('#micT').textContent='⚠ Sem microfone: '+e.message}}
+ else{const {mr,st,sr,pd}=REC;REC=null;if(sr){sr.vivo=false;try{sr.stop()}catch(_){}}await new Promise(r=>{mr.onstop=r;mr.stop()});st.getTracks().forEach(t=>t.stop());MB=new Blob(pd,{type:mr.mimeType||'audio/webm'});
+  b.classList.remove('rec');$('#micT').textContent='🎙 Gravar de novo';$('#micA').src=URL.createObjectURL(MB);$('#micA').style.display=''}}
+const b64=bl=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(bl)});
+const FQ='scpe_aprovar_fila',fila=()=>{try{return JSON.parse(localStorage.getItem(FQ)||'[]')}catch(_){return[]}},pfila=a=>localStorage.setItem(FQ,JSON.stringify(a));
+async function esvaziaFila(){const a=fila();if(!a.length)return 0;const resto=[];for(const x of a){try{await api('/responder',{method:'POST',body:JSON.stringify(x)})}catch(e){if(/Failed to fetch|NetworkError|Load failed|502|503|504/.test(e.message))resto.push(x)}}pfila(resto);return a.length-resto.length}
+async function pasta(){const l=prompt('Cole o link da SUA pasta de vídeos no Google Drive (compartilhada como "qualquer pessoa com o link"). O Claude vai poder usar esses vídeos nos temas e trechos.');if(!l)return;
+  try{await api('/biblioteca',{method:'POST',body:JSON.stringify({link:l.trim()})});alert('✓ Pasta registrada. Os vídeos dela entram na biblioteca da loja.')}catch(e){alert('⚠ '+e.message)}}
+function mostrar(){aud.pause();REC=null;MB=null;$('#quem').textContent=EU?(DONO?'Você: '+EU:'Você: '+EU+' · comenta, quem decide é o Pedro'):'';try{speechSynthesis.cancel()}catch(_){}$('#cont').textContent=L.length?(ix+1)+' de '+L.length:'';D='';TR={};S=[];INI=[];FIMT=null;ti=0;
   if(!L.length){$('#m').innerHTML='<div class="vazio">🎉 Nada pendente agora.</div>';return}
   const it=L[ix];
   $('#m').innerHTML=`<div class="card"><div class="tag">${esc(it.area)}${it.urgencia==='ALTA'?' · <span class="urg">URGENTE</span>':''}</div><h2>${esc(it.titulo)}</h2>
@@ -56,13 +71,15 @@ function mostrar(){aud.pause();$('#quem').textContent=EU?(DONO?'Você: '+EU:'Voc
      <div class="narr" id="narr"></div><div class="lbl">Trechos: toque para ver só aquele pedaço</div><div class="trechos" id="trs"></div>
      <textarea id="tcom" placeholder="Comentário sobre este trecho (opcional)" style="min-height:52px"></textarea></div>`:''}
    <div class="card"><div class="seg dec" id="dec">${DONO?'<button data-d="aprovado">✅ Aprovado</button><button data-d="ajustar">✏️ Ajustar</button><button data-d="recusado">❌ Recusado</button>':'<button data-d="aprovado">👍 Gostei</button><button data-d="ajustar">✏️ Ajustar</button><button data-d="recusado">👎 Não usaria</button>'}</div>
-     <textarea id="mot" placeholder="Comentário (opcional ao aprovar)"></textarea><div class="aviso" id="av"></div>
+     <button class="mic" id="mic" type="button"><span class="mi">🎙</span><span><b id="micT">Toque e fale</b><small>"não gostei disso, isso aqui está assim…" · vira texto</small></span></button><audio id="micA" controls style="display:none"></audio>
+     <textarea id="mot" placeholder="Ou escreva aqui (opcional ao aprovar)"></textarea>
+     <input class="vlink" id="vlink" placeholder="🎞 Tem um vídeo que serve aqui? Cole o link do Drive (pode ser mais de um, separados por espaço)"><div class="aviso" id="av"></div>
      <button class="enviar" id="env">${DONO?'Enviar decisão':'Enviar comentário ao Pedro'}</button>
      <div class="seg"><button id="ant" ${ix?'':'disabled'}>← Anterior</button><button id="pul">Pular →</button></div></div>`;
   {const b=document.getElementById('ouvir');if(b)b.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():ouvir(it.fala)}
   document.querySelectorAll('#dec button').forEach(b=>b.onclick=()=>{D=b.dataset.d;document.querySelectorAll('#dec button').forEach(x=>x.classList.toggle('sel',x===b));
     $('#mot').placeholder=D==='recusado'?'Por que recusou? (obrigatório: é assim que o Claude aprende)':D==='ajustar'?'O que ajustar? (obrigatório)':'Comentário (opcional ao aprovar)';$('#av').textContent=''});
-  $('#env').onclick=enviar;$('#pul').onclick=()=>{ix=(ix+1)%L.length;mostrar()};$('#ant').onclick=()=>{if(ix){ix--;mostrar()}};
+  $('#env').onclick=enviar;$('#mic').onclick=micToggle;$('#pul').onclick=()=>{ix=(ix+1)%L.length;mostrar()};$('#ant').onclick=()=>{if(ix){ix--;mostrar()}};
   if(it.parte)montarMidia(it)}
 async function montarMidia(it){document.querySelectorAll('#modo button').forEach(b=>b.onclick=()=>trocaModo(b.dataset.m,it));
   const vid=$('#vid');vid.ontimeupdate=()=>{if(modo!=='video')return;const t=vid.currentTime;if(FIMT!=null){if(t>=FIMT){vid.pause();FIMT=null}return}let k=0;INI.forEach((v,j)=>{if(t>=v-.05)k=j});if(k!==ti){ti=k;marca()}};
@@ -87,9 +104,10 @@ function trecho(k){if(k<0||k>=S.length)return;ti=k;marca();
   else{FIMT=-1;aud.src=S[k].voz;aud.play();tocando=true;$('#pp').textContent='⏸ Pausar'}}
 async function enviar(){const it=L[ix],mot=$('#mot').value.trim(),tr=Object.entries(TR).map(([n,c])=>({n:+n,comentario:c}));
   if(!D){$('#av').className='aviso bad';$('#av').textContent=DONO?'Escolha Aprovado, Ajustar ou Recusado.':'Escolha Gostei, Ajustar ou Não usaria.';return}
-  if(D!=='aprovado'&&!mot&&!tr.length){$('#av').className='aviso bad';$('#av').textContent=D==='recusado'?(DONO?'Diga o motivo da recusa: é assim que eu aprendo.':'Diga por que não usaria: é assim que o vídeo melhora.'):'Diga o que ajustar.';$('#mot').focus();return}
+  const vids=($('#vlink').value.match(/https?:\/\/\S+/g)||[]);if(D!=='aprovado'&&!mot&&!tr.length&&!MB){$('#av').className='aviso bad';$('#av').textContent=D==='recusado'?(DONO?'Diga o motivo da recusa: é assim que eu aprendo.':'Diga por que não usaria: é assim que o vídeo melhora.'):'Diga o que ajustar.';$('#mot').focus();return}
   $('#env').disabled=true;$('#av').className='aviso';$('#av').textContent='Enviando…';
-  try{await api('/responder',{method:'POST',body:JSON.stringify({id:it.id,decisao:D,motivo:mot,trechos:tr})});$('#av').className='aviso ok';$('#av').textContent=DONO?'✓ Enviado':'✓ Comentário enviado ao Pedro';
+  const pac={id:it.id,decisao:D,motivo:mot,trechos:tr,videos:vids,feitoEm:new Date().toISOString()};if(MB){pac.audio=await b64(MB);pac.mime=MB.type}
+  try{try{await api('/responder',{method:'POST',body:JSON.stringify(pac)})}catch(e){if(!/Failed to fetch|NetworkError|Load failed|502|503|504/.test(e.message))throw e;const a=fila();a.push(pac);try{pfila(a)}catch(_){throw new Error('PC da loja desligado e o áudio é grande demais para guardar no celular: escreva o comentário.')}$('#av').className='aviso';$('#av').textContent='📦 PC da loja desligado: guardei no celular e envio sozinho quando ele voltar.';L.splice(ix,1);if(ix>=L.length)ix=0;setTimeout(mostrar,1500);return}$('#av').className='aviso ok';$('#av').textContent=DONO?'✓ Enviado':'✓ Comentário enviado ao Pedro';
     L.splice(ix,1);if(ix>=L.length)ix=0;setTimeout(mostrar,600)}
   catch(e){$('#av').className='aviso bad';$('#av').textContent='⚠ '+e.message;$('#env').disabled=false}}
 $('#atu').onclick=carregar;carregar();
