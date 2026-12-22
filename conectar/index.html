@@ -47,7 +47,7 @@ h1{font-size:20px;margin:18px 12px 2px}
 // [Claude 10/12/2026] Um link por número; o computador da loja (qr_publico.js) desliga o link assim que conectar.
 var API='https://scpe-host.tail77a145.ts.net:8443/qr', h=location.hash;
 var K=(h.match(/k=([\w-]+)/)||[])[1]||'', L=(h.match(/linha=(\w+)/)||[])[1]||'';
-var NOMES={sucesso:['Sucesso do Cliente','(81) 98314-8304'],documentacao:['Documentação e Financeiro','(81) 9747-8925']};
+var NOMES={sucesso:['Sucesso do Cliente','(81) 98314-8304'],documentacao:['Documentação e Financeiro','(81) 9747-8925'],pedro:['Pedro (9591)','(81) 9591-7085']};
 var qr=document.getElementById('qr'), st=document.getElementById('st'), bar=document.getElementById('bar'), cod=document.getElementById('cod'), corpo=document.getElementById('corpo'), ultimo='';
 function fim(html,txt){ corpo.innerHTML=html; st.textContent=txt||''; }
 // [Claude 10/12/2026] aviso sonoro (pedido do Pedro): bip + código falado letra por letra; fanfarra ao conectar
