@@ -2,7 +2,7 @@
   "id": "scen-escala-definida",
   "name": "Escala Inicial — Definida em Reunião",
   "shortTag": "Escala Inicial (Reunião)",
-  "description": "Escala inicial aprovada em reunião, vigente a partir de sábado 21/11/2026. Sábado (Matriz e Vendedor Externo): horário formal 08:00–17:00 com 1h de intervalo. Os colaboradores devem estar à disposição nesse horário; conforme o movimento do comércio local, a liderança pode liberá-los mais cedo. Última alteração aceita: Adriane × Diana trocam o horário de almoço a partir de 02/12/2026 (Adriane 11:30–12:36, Diana 12:30–13:36), ordem do Pedro.",
+  "description": "Escala inicial aprovada em reunião, vigente a partir de sábado 21/11/2026. Sábado (Matriz e Vendedor Externo): horário formal 08:00–17:00 com 1h de intervalo. Os colaboradores devem estar à disposição nesse horário; conforme o movimento do comércio local, a liderança pode liberá-los mais cedo. Última alteração aceita: Rayssa folga na segunda seguinte ao sábado de folga (semanas 3 e 4 trocadas), aprovada pelo Pedro em 23/12/2026.",
   "phase": "FASE_1",
   "employees": [
     {
@@ -2590,19 +2590,19 @@
         "3": {
           "SEG": {
             "day": "SEG",
-            "type": "TRABALHO",
-            "chairId": "VEND-L1-4",
-            "startTime": "08:00",
-            "endTime": "17:30",
-            "lunchStart": "12:00",
-            "lunchEnd": "13:06",
-            "label": "08:00–17:30"
-          },
-          "TER": {
-            "day": "TER",
             "type": "FOLGA_5X2",
             "chairId": "VEND-L1-4",
             "label": "Folga 5x2"
+          },
+          "TER": {
+            "day": "TER",
+            "type": "TRABALHO",
+            "chairId": "VEND-L1-4",
+            "startTime": "08:00",
+            "lunchStart": "12:00",
+            "lunchEnd": "13:06",
+            "endTime": "17:30",
+            "label": "08:00–17:30"
           },
           "QUA": {
             "day": "QUA",
@@ -2654,19 +2654,19 @@
         "4": {
           "SEG": {
             "day": "SEG",
-            "type": "FOLGA_5X2",
-            "chairId": "VEND-L1-4",
-            "label": "Folga 5x2"
-          },
-          "TER": {
-            "day": "TER",
             "type": "TRABALHO",
             "chairId": "VEND-L1-4",
             "startTime": "08:00",
+            "endTime": "17:30",
             "lunchStart": "12:00",
             "lunchEnd": "13:06",
-            "endTime": "17:30",
             "label": "08:00–17:30"
+          },
+          "TER": {
+            "day": "TER",
+            "type": "FOLGA_5X2",
+            "chairId": "VEND-L1-4",
+            "label": "Folga 5x2"
           },
           "QUA": {
             "day": "QUA",
@@ -6639,5 +6639,5 @@
       }
     }
   },
-  "createdAt": "2026-12-02T20:02:38.289Z"
+  "createdAt": "2026-12-23T13:23:15.765Z"
 }
