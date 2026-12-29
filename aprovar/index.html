@@ -3,7 +3,7 @@
      com vídeo e prévia por trecho. Recusar e Ajustar exigem motivo. API: Tailscale Funnel → D:/SCPE_Sistema/api/aprovar_publico.js -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b1626">
-<title>Aprovações SCPE</title>
+<title>Aprovações</title>
 <style>
 :root{--bg:#0b1626;--sf:#13233a;--sf2:#0e1c2f;--ln:rgba(255,255,255,.12);--fg:#fff;--mu:#9fb2c9;--az:#0060BA;--am:#ffd400;--vd:#2f9e5d;--vm:#d24545}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -31,7 +31,7 @@ textarea{width:100%;min-height:78px;resize:vertical;background:var(--sf2);color:
 .vazio{text-align:center;color:var(--mu);padding:40px 10px}
 .lbl{font-size:13px;color:var(--mu)}
 .mic{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:10px 0 6px;padding:8px 14px;border:2px solid #0060BA;border-radius:16px;background:#0b2f57;color:#fff;text-align:left;font:inherit}.mic .mi{font-size:28px;width:46px;height:46px;border-radius:50%;background:#0060BA;display:grid;place-items:center;flex:0 0 46px}.mic b{display:block;font-size:16px}.mic small{opacity:.75;font-size:12px}.mic.rec{border-color:#e5484d;background:#3a1114}.mic.rec .mi{background:#e5484d;animation:pul 1s infinite}@keyframes pul{50%{transform:scale(1.12)}}#micA{width:100%}.vlink{width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:10px;border:1px solid #2a3b55;background:#0f1f33;color:#fff;font-size:14px}.offl{background:#3a2a05;color:#ffd27a;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.ouvir{margin-top:10px;background:#0060BA;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px}</style></head><body>
-<div class="topo"><b>✅ Aprovações SCPE</b><span id="cont"></span><span id="quem" style="font-size:12px;opacity:.75"></span><button class="vb" id="pasta" title="Minha pasta de vídeos no Drive">📁</button><button class="vb" id="atu">↻</button></div>
+<div class="topo"><b>✅ Aprovações</b><span id="cont"></span><span id="quem" style="font-size:12px;opacity:.75"></span><button class="vb" id="pasta" title="Minha pasta de vídeos no Drive">📁</button><button class="vb" id="atu">↻</button></div>
 <main id="m"><div class="vazio">Carregando…</div></main>
 <script>
 const API='https://scpe-host.tail77a145.ts.net:8443/aprovar';
