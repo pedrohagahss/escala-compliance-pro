@@ -31,8 +31,10 @@ function procurar(){tempos.forEach(clearTimeout);q.forEach(x=>x.remove());vivo=[
 $('de').onclick=procurar;addEventListener('pageshow',e=>{if(e.persisted&&$('s').hidden)procurar()});
 // ?salvar (ou ?baixar): fica parada para baixar como app; o endereço salvo é o normal, que abre direto.
 const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/[?&](salvar|baixar)/.test(location.search)&&!instalado){history.replaceState(null,'',location.pathname);$('r').hidden=true;$('s').hidden=false;
- $('ab').onclick=()=>{$('s').hidden=true;procurar()};
+const guarda=(g,v)=>{try{return v?g.setItem('central_baixar',v):g.getItem('central_baixar')}catch(e){return v?0:1}};
+const pediu=/[?&](salvar|baixar)/.test(location.search),recarregou=guarda(sessionStorage)==='parada',primeira=!guarda(localStorage)&&!instalado;
+if(pediu||recarregou||primeira){guarda(localStorage,'vista');guarda(sessionStorage,'parada');history.replaceState(null,'',location.pathname);$('r').hidden=true;$('s').hidden=false;
+ $('ab').onclick=()=>{guarda(sessionStorage,'abriu');$('s').hidden=true;procurar()};
  if(iOS){$('t').textContent='Para deixar como app no iPhone:';$('pi').hidden=false;$('wa').hidden=false}
  else{$('t').textContent='Deixe a Central como app neste aparelho.';
   window.mostrarBaixar=()=>{$('ba').hidden=false;$('pa').hidden=true};
