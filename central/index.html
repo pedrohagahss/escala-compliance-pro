@@ -1,15 +1,23 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central</title><meta name="robots" content="noindex"><meta name="theme-color" content="#04694a">
-<meta name="apple-mobile-web-app-title" content="Central"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png?v=B"><link rel="icon" href="icone-512.png?v=B">
+<meta name="apple-mobile-web-app-title" content="Central"><link rel="manifest" id="mf" href="manifest.json"><script>
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(iOS)document.getElementById('mf').href='manifest-iphone.json';
+let convite;addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;window.mostrarBaixar&&mostrarBaixar()});</script><link rel="apple-touch-icon" href="icone-180.png?v=B"><link rel="icon" href="icone-512.png?v=B">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(160deg,#0a7d58,#03382a);color:#fff;font-family:-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
 main{width:min(360px,100%)}img{width:112px;height:112px;border-radius:26px;box-shadow:0 12px 30px #0006}h1{font-size:26px;margin:20px 0 6px}p{margin:0 0 20px;font-size:17px;line-height:1.45;opacity:.9}
 .r{width:30px;height:30px;margin:0 auto;border:3px solid #fff4;border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}
-a,button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;font:600 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#fff;color:#04553d}a{background:#ffffff24;color:#fff}[hidden]{display:none}iframe{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
+a,button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;font:600 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#fff;color:#04553d}a{background:#ffffff24;color:#fff}.b2{background:#ffffff24;color:#fff}ol{text-align:left;margin:0 0 18px;padding-left:26px;font-size:17px;line-height:1.4}li{margin:10px 0}small{font-size:14px;opacity:.85}svg{width:20px;height:20px;vertical-align:-3px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[hidden]{display:none!important}iframe{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
 </style></head><body><main>
 <img src="icone-180.png?v=B" alt=""><h1>Central</h1><p id="t" role="status">Procurando a Central…</p><div class="r" id="r"></div>
-<div id="s" hidden><p style="text-align:left">1. Toque em <b>Compartilhar</b> no Safari.<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Confirme em <b>Adicionar</b>.</p><button id="ab">Já salvei, abrir a Central</button></div>
+<div id="s" hidden>
+<button id="ba" hidden>Baixar como app</button>
+<ol id="pi" hidden><li>Toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg><br><small>Se não aparecer, toque antes nos três pontinhos.</small></li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Confirme em <b>Adicionar</b>.</li></ol>
+<p id="wa" hidden><small>Abriu pelo WhatsApp ou Instagram? Abra este link no Safari primeiro.</small></p>
+<ol id="pa" hidden><li>Abra esta página no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b>.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>
+<button id="ab" class="b2">Abrir a Central</button></div>
 <div id="f" hidden><button id="de">Tentar de novo</button><a href="https://scpe-host.tail77a145.ts.net/central/">Abrir o computador principal</a><a href="https://loja-apoio.tail77a145.ts.net/central/">Abrir o computador reserva</a></div>
 </main><script>
 // Entrada única: pergunta aos dois computadores e abre o que responder. O principal tem preferência.
@@ -21,6 +29,15 @@ function procurar(){tempos.forEach(clearTimeout);q.forEach(x=>x.remove());vivo=[
  q=C.map(u=>{const x=document.createElement('iframe');x.title='';x.src=u+'/central/?vivo='+Date.now();document.body.append(x);return x});
  tempos=[setTimeout(()=>{vivo.passou=1;if(vivo[1])ir(1)},5000),setTimeout(()=>{if(foi)return;$('r').hidden=true;$('f').hidden=false;$('t').textContent='Nenhum computador respondeu. Confira se o Tailscale está ligado no celular. Se o principal acabou de cair, o reserva leva uns 7 minutos para assumir.'},14000)]}
 $('de').onclick=procurar;addEventListener('pageshow',e=>{if(e.persisted&&$('s').hidden)procurar()});
-// ?salvar: fica parada para dar tempo de salvar na Tela de Início; o endereço salvo é o normal, que abre direto.
-if(/[?&]salvar/.test(location.search)){history.replaceState(null,'',location.pathname);$('r').hidden=true;$('s').hidden=false;$('t').textContent='Salve este ícone no seu iPhone';$('ab').onclick=()=>{$('s').hidden=true;procurar()}}else procurar();
+// ?salvar (ou ?baixar): fica parada para baixar como app; o endereço salvo é o normal, que abre direto.
+const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/[?&](salvar|baixar)/.test(location.search)&&!instalado){history.replaceState(null,'',location.pathname);$('r').hidden=true;$('s').hidden=false;
+ $('ab').onclick=()=>{$('s').hidden=true;procurar()};
+ if(iOS){$('t').textContent='Para deixar como app no iPhone:';$('pi').hidden=false;$('wa').hidden=false}
+ else{$('t').textContent='Deixe a Central como app neste aparelho.';
+  window.mostrarBaixar=()=>{$('ba').hidden=false;$('pa').hidden=true};
+  if(convite)mostrarBaixar();else setTimeout(()=>{if(!convite)$('pa').hidden=false},3000);
+  $('ba').onclick=async()=>{if(!convite)return;convite.prompt();const r=await convite.userChoice;convite=null;$('ba').hidden=true;if(r.outcome!=='accepted')$('pa').hidden=false};
+  addEventListener('appinstalled',()=>{$('ba').hidden=$('pa').hidden=true;$('t').textContent='Pronto! O ícone da Central já está neste aparelho.'})}
+}else procurar();
 </script></body></html>
