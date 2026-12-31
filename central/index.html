@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Central</title><meta name="robots" content="noindex"><meta name="theme-color" content="#04694a">
+<meta name="apple-mobile-web-app-title" content="Central"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(160deg,#0a7d58,#03382a);color:#fff;font-family:-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+main{width:min(360px,100%)}img{width:112px;height:112px;border-radius:26px;box-shadow:0 12px 30px #0006}h1{font-size:26px;margin:20px 0 6px}p{margin:0 0 20px;font-size:17px;line-height:1.45;opacity:.9}
+.r{width:30px;height:30px;margin:0 auto;border:3px solid #fff4;border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}
+a,button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;font:600 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#fff;color:#04553d}a{background:#ffffff24;color:#fff}[hidden]{display:none}iframe{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
+</style></head><body><main>
+<img src="icone-180.png" alt=""><h1>Central</h1><p id="t" role="status">Procurando a Central…</p><div class="r" id="r"></div>
+<div id="f" hidden><button id="de">Tentar de novo</button><a href="https://scpe-host.tail77a145.ts.net/central/">Abrir o computador principal</a><a href="https://loja-apoio.tail77a145.ts.net/central/">Abrir o computador reserva</a></div>
+</main><script>
+// Entrada única: pergunta aos dois computadores e abre o que responder. O principal tem preferência.
+const C=['https://scpe-host.tail77a145.ts.net','https://loja-apoio.tail77a145.ts.net'],$=i=>document.getElementById(i);
+let vivo,foi,q=[],tempos=[];
+const ir=i=>{if(foi)return;foi=1;$('t').textContent=i?'Abrindo pelo computador reserva…':'Abrindo…';location.replace(C[i]+'/central/')};
+addEventListener('message',e=>{const i=C.indexOf(e.origin);if(i<0||e.data!=='central-viva')return;vivo[i]=1;if(i===0||vivo.passou)ir(i)});
+function procurar(){tempos.forEach(clearTimeout);q.forEach(x=>x.remove());vivo=[0,0];foi=0;$('f').hidden=true;$('r').hidden=false;$('t').textContent='Procurando a Central…';
+ q=C.map(u=>{const x=document.createElement('iframe');x.title='';x.src=u+'/central/?vivo='+Date.now();document.body.append(x);return x});
+ tempos=[setTimeout(()=>{vivo.passou=1;if(vivo[1])ir(1)},5000),setTimeout(()=>{if(foi)return;$('r').hidden=true;$('f').hidden=false;$('t').textContent='Nenhum computador respondeu. Confira se o Tailscale está ligado no celular. Se o principal acabou de cair, o reserva leva uns 7 minutos para assumir.'},14000)]}
+$('de').onclick=procurar;addEventListener('pageshow',e=>{if(e.persisted)procurar()});procurar();
+</script></body></html>
