@@ -9,6 +9,7 @@ main{width:min(360px,100%)}img{width:112px;height:112px;border-radius:26px;box-s
 a,button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;font:600 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#fff;color:#04553d}a{background:#ffffff24;color:#fff}[hidden]{display:none}iframe{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
 </style></head><body><main>
 <img src="icone-180.png?v=B" alt=""><h1>Central</h1><p id="t" role="status">Procurando a Central…</p><div class="r" id="r"></div>
+<div id="s" hidden><p style="text-align:left">1. Toque em <b>Compartilhar</b> no Safari.<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Confirme em <b>Adicionar</b>.</p><button id="ab">Já salvei, abrir a Central</button></div>
 <div id="f" hidden><button id="de">Tentar de novo</button><a href="https://scpe-host.tail77a145.ts.net/central/">Abrir o computador principal</a><a href="https://loja-apoio.tail77a145.ts.net/central/">Abrir o computador reserva</a></div>
 </main><script>
 // Entrada única: pergunta aos dois computadores e abre o que responder. O principal tem preferência.
@@ -19,5 +20,7 @@ addEventListener('message',e=>{const i=C.indexOf(e.origin);if(i<0||e.data!=='cen
 function procurar(){tempos.forEach(clearTimeout);q.forEach(x=>x.remove());vivo=[0,0];foi=0;$('f').hidden=true;$('r').hidden=false;$('t').textContent='Procurando a Central…';
  q=C.map(u=>{const x=document.createElement('iframe');x.title='';x.src=u+'/central/?vivo='+Date.now();document.body.append(x);return x});
  tempos=[setTimeout(()=>{vivo.passou=1;if(vivo[1])ir(1)},5000),setTimeout(()=>{if(foi)return;$('r').hidden=true;$('f').hidden=false;$('t').textContent='Nenhum computador respondeu. Confira se o Tailscale está ligado no celular. Se o principal acabou de cair, o reserva leva uns 7 minutos para assumir.'},14000)]}
-$('de').onclick=procurar;addEventListener('pageshow',e=>{if(e.persisted)procurar()});procurar();
+$('de').onclick=procurar;addEventListener('pageshow',e=>{if(e.persisted&&$('s').hidden)procurar()});
+// ?salvar: fica parada para dar tempo de salvar na Tela de Início; o endereço salvo é o normal, que abre direto.
+if(/[?&]salvar/.test(location.search)){history.replaceState(null,'',location.pathname);$('r').hidden=true;$('s').hidden=false;$('t').textContent='Salve este ícone no seu iPhone';$('ab').onclick=()=>{$('s').hidden=true;procurar()}}else procurar();
 </script></body></html>
